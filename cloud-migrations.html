@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Migrations — BRN Blue Rock Networks</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg:#04080f;--surface:#090f1c;--panel:#0d1528;--border:rgba(79,172,254,0.15);--accent:#4facfe;--accent2:#00f2fe;--text:#e8f4ff;--muted:#7a9bbf;--grid:rgba(79,172,254,0.03); }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.7}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+  .glow{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0;opacity:0.25}
+  .glow.one{width:500px;height:500px;background:radial-gradient(circle,#4facfe,transparent 70%);top:-100px;right:-100px;animation:drift 10s ease-in-out infinite alternate}
+  .glow.two{width:350px;height:350px;background:radial-gradient(circle,#00f2fe,transparent 70%);bottom:300px;left:-80px;animation:drift 14s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(30px,25px)}}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:linear-gradient(90deg,rgba(0,0,0,0.97) 0%,rgba(15,22,38,0.90) 60%,rgba(55,65,81,0.50) 100%);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+  .nav-back{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+  .nav-back:hover{color:var(--accent)}
+  .nav-back svg{transition:transform 0.2s}
+  .nav-back:hover svg{transform:translateX(-3px)}
+  .nav-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase}
+  .nav-cta{background:transparent;border:1px solid var(--accent);color:var(--accent);font-family:'Space Mono',monospace;font-size:0.72rem;padding:8px 18px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;text-decoration:none}
+  .nav-cta:hover{background:var(--accent);color:var(--bg)}
+  .hero{position:relative;z-index:1;padding:130px 48px 80px;max-width:1100px;margin:0 auto}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:28px;animation:fadeUp 0.7s ease both}
+  .hero-tag::before{content:'';width:24px;height:1px;background:var(--accent)}
+  .hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.0;letter-spacing:-0.02em;margin-bottom:28px;animation:fadeUp 0.7s 0.1s ease both}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-lead{max-width:640px;font-size:1.15rem;color:var(--muted);line-height:1.75;margin-bottom:48px;animation:fadeUp 0.7s 0.2s ease both}
+  .hero-stats{display:flex;gap:48px;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both}
+  .stat{display:flex;flex-direction:column;gap:4px}
+  .stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;color:var(--accent);line-height:1}
+  .stat-label{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .hero-image-wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 48px;animation:fadeUp 0.7s 0.4s ease both}
+  .hero-image{width:100%;height:420px;object-fit:cover;display:block;border:1px solid var(--border);filter:brightness(0.85) saturate(0.9)}
+  .hero-image-caption{position:absolute;bottom:20px;left:68px;background:rgba(4,8,15,0.85);backdrop-filter:blur(10px);border:1px solid var(--border);padding:10px 18px;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase}
+  .content{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:80px 48px}
+  .section-tag{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+  .section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.1;margin-bottom:20px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:80px;align-items:start}
+  .two-col p{color:var(--muted);font-size:0.98rem;margin-bottom:16px}
+  .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);margin-bottom:80px}
+  .card{background:var(--surface);padding:36px 32px;position:relative;overflow:hidden;transition:background 0.2s}
+  .card:hover{background:var(--panel)}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .card-num{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent);letter-spacing:0.15em;margin-bottom:16px}
+  .card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:0.88rem;line-height:1.65}
+  .principle-list{margin-top:40px;display:flex;flex-direction:column;gap:0;border:1px solid var(--border);margin-bottom:80px}
+  .principle{display:grid;grid-template-columns:64px 1fr;border-bottom:1px solid var(--border);transition:background 0.2s}
+  .principle:last-child{border-bottom:none}
+  .principle:hover{background:var(--surface)}
+  .principle-num{padding:32px 0 28px 28px;font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.1em;border-right:1px solid var(--border);display:flex;align-items:flex-start}
+  .principle-body{padding:28px 32px}
+  .principle-body h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:8px}
+  .principle-body p{color:var(--muted);font-size:0.9rem;line-height:1.65}
+  .image-block{position:relative;margin-bottom:80px}
+  .image-block img{width:100%;height:380px;object-fit:cover;border:1px solid var(--border);filter:brightness(0.8) saturate(0.85);display:block}
+  .image-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,172,254,0.10) 0%,transparent 60%);pointer-events:none}
+  .image-block-caption{position:absolute;bottom:0;right:0;background:rgba(4,8,15,0.9);border:1px solid var(--border);border-right:none;border-bottom:none;padding:12px 20px;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase}
+  .cta-block{background:var(--surface);border:1px solid var(--border);padding:60px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+  .cta-block h2{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15}
+  .cta-block h2 span{color:var(--accent)}
+  .cta-actions{display:flex;gap:16px;flex-shrink:0;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--bg);border:none;font-family:'Space Mono',monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform 0.2s,box-shadow 0.2s}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,172,254,0.4)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.15);font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  footer{position:relative;z-index:1;padding:32px 48px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:var(--muted);font-family:'Space Mono',monospace}
+  .float-chat{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--accent);color:var(--accent);font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;padding:12px 20px;cursor:pointer;transition:all 0.2s;animation:chatPulse 3s ease-in-out infinite}
+  .float-chat:hover{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
+  @keyframes chatPulse{0%,100%{box-shadow:0 4px 30px rgba(79,172,254,0.2)}50%{box-shadow:0 4px 40px rgba(79,172,254,0.4)}}
+  @media(max-width:900px){nav{padding:0 24px}.hero,.hero-image-wrap,.content{padding-left:24px;padding-right:24px}.two-col,.card-grid{grid-template-columns:1fr}.cta-block{padding:36px 24px}footer{flex-direction:column;gap:12px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<nav>
+  <a href="index.html" class="nav-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>Back to Home</a>
+  <div class="nav-title">Cloud Migrations</div>
+  <a href="tel:4152734720" class="nav-cta">415.273.4720</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">BRN · Blue Rock Networks · Cloud</div>
+  <h1>Move to the Cloud —<br><em>Without the Chaos</em></h1>
+  <p class="hero-lead">Cloud migration is one of the most impactful infrastructure decisions your organization will make. Done well, it unlocks scalability, resilience, and cost efficiency. Done poorly, it creates downtime, data loss, and runaway bills. We make sure you get it right — the first time.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">94%</span><span class="stat-label">of enterprises rely on cloud infrastructure</span></div>
+    <div class="stat"><span class="stat-num">Zero</span><span class="stat-label">downtime with our phased migration approach</span></div>
+    <div class="stat"><span class="stat-num">40%</span><span class="stat-label">average infrastructure cost reduction post-migration</span></div>
+  </div>
+</div>
+
+<div class="hero-image-wrap">
+  <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=80" alt="Cloud infrastructure — global data network" class="hero-image"/>
+  <div class="hero-image-caption">Cloud-native infrastructure — scalable by design</div>
+</div>
+
+<div class="content">
+  <div class="two-col" style="margin-top:0;padding-top:0;">
+    <div>
+      <div class="section-tag">Why It Matters</div>
+      <h2 class="section-title">The Cloud Isn't the Future —<br>It's Already the Present</h2>
+    </div>
+    <div>
+      <p>Legacy on-premise infrastructure is increasingly expensive to maintain, difficult to scale, and vulnerable to outages that modern cloud platforms simply don't experience. The average data center failure costs over $100,000 per hour — a risk that cloud redundancy makes largely obsolete.</p>
+      <p>But migration complexity is real. Every workload has dependencies. Every database has quirks. Every application has an owner with opinions. A poorly scoped migration creates technical debt that can take years to undo.</p>
+      <p>We've done this enough times to know where the problems hide. Our methodology accounts for edge cases that typical migration guides ignore — and we build rollback capability into every phase so you're never locked into a decision you can't reverse.</p>
+    </div>
+  </div>
+
+  <div class="section-tag">Common Pitfalls</div>
+  <h2 class="section-title" style="margin-bottom:36px;">What Goes Wrong<br>Without Expert Guidance</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-num">01</div><h3>Scope Creep & Cost Overruns</h3><p>Most DIY migrations underestimate interdependencies. What starts as moving three servers quickly becomes a months-long project as hidden connections surface — each one adding time and budget.</p></div>
+    <div class="card"><div class="card-num">02</div><h3>Unplanned Downtime</h3><p>Cutover windows that aren't rigorously engineered cause service interruptions. Without dry-run testing and rollback protocols, a failed migration can take production systems down for hours or days.</p></div>
+    <div class="card"><div class="card-num">03</div><h3>Data Integrity Failures</h3><p>Migrating databases without proper checksumming leads to silent corruption. We've seen companies run on corrupted data for weeks before noticing — by which time backups are also compromised.</p></div>
+    <div class="card"><div class="card-num">04</div><h3>Over-Provisioning</h3><p>Teams unfamiliar with cloud pricing default to "bigger is safer" — resulting in bills 2–3× higher than equivalent on-premise costs. Right-sizing requires workload analysis, not guesswork.</p></div>
+    <div class="card"><div class="card-num">05</div><h3>Security Misconfigurations</h3><p>The default cloud configuration is rarely the secure one. Publicly accessible storage, open security groups, and missing encryption are endemic in self-managed migrations.</p></div>
+    <div class="card"><div class="card-num">06</div><h3>License Compliance Gaps</h3><p>Many software licenses have cloud-specific terms. Moving workloads without auditing licenses can trigger compliance violations and true-up costs that dwarf the migration budget.</p></div>
+  </div>
+
+  <div class="image-block">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80" alt="Cloud migration — network architecture planning"/>
+    <div class="image-overlay"></div>
+    <div class="image-block-caption">Zero-downtime migration — phased architecture planning</div>
+  </div>
+
+  <div class="section-tag">The BRN Method</div>
+  <h2 class="section-title">Our Five-Phase<br>Migration Framework</h2>
+  <div class="principle-list">
+    <div class="principle"><div class="principle-num">01</div><div class="principle-body"><h3>Discovery & Dependency Mapping</h3><p>We inventory every workload, application, and data store — mapping dependencies, traffic patterns, licensing, and compliance requirements before a single byte moves. This phase eliminates surprises.</p></div></div>
+    <div class="principle"><div class="principle-num">02</div><div class="principle-body"><h3>Architecture Design & Right-Sizing</h3><p>We design a target cloud architecture optimized for your actual usage patterns — not vendor defaults. Compute, storage, and network resources are sized to deliver performance at the lowest sustainable cost.</p></div></div>
+    <div class="principle"><div class="principle-num">03</div><div class="principle-body"><h3>Pilot Migration & Validation</h3><p>We migrate a representative subset of workloads first — stress testing performance, validating data integrity, and confirming security posture before committing to full migration.</p></div></div>
+    <div class="principle"><div class="principle-num">04</div><div class="principle-body"><h3>Phased Cutover with Rollback</h3><p>Production cutover is executed in planned windows with parallel running environments and tested rollback procedures. We run both environments simultaneously until confidence is total.</p></div></div>
+    <div class="principle"><div class="principle-num">05</div><div class="principle-body"><h3>Post-Migration Optimization</h3><p>The first 90 days post-migration are where real savings are captured. We monitor utilization, eliminate over-provisioning, implement auto-scaling, and fine-tune security based on live traffic.</p></div></div>
+  </div>
+
+  <div class="cta-block">
+    <h2>Ready to modernize your<br><span>infrastructure?</span></h2>
+    <div class="cta-actions">
+      <a href="tel:4152734720" class="btn-primary">Free Migration Assessment</a>
+      <a href="index.html" class="btn-ghost">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>BRN · Blue Rock Networks</div>
+  <div>Relationships built on Trust, Competence &amp; Proactivity</div>
+  <div>415.273.4720</div>
+</footer>
+<div class="float-chat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Questions? Chat Now</div>
+</body>
+</html>
